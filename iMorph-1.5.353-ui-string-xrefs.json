@@ -1,0 +1,2449 @@
+{
+  "target": "iMorph Forever 1.60.1.71309 / iMorph 1.5.353 menu",
+  "source": "iMorph.dll extracted from user's ZIP",
+  "method": "Heuristic scan of x64 .text for RIP-relative LEA/MOV encodings (8D/8B with ModRM mod=00,r/m=101), resolving the computed target into the UI string block in .rdata.",
+  "verified_with_disassembler": false,
+  "summary": {
+    "candidate_reference_instructions": 230,
+    "unique_strings_with_references": 165,
+    "scanned_string_block_file_offsets": "0xAB610–0xAC0A8"
+  },
+  "warning": "Candidate xrefs are not fully disassembly-validated; byte-pattern false positives are possible. Before patching, decode surrounding instructions and ensure every displaced reference is an actual pointer load.",
+  "entries": [
+    {
+      "string": "Play Artifact Fx",
+      "references": [
+        {
+          "instruction_file_offset": 522734,
+          "displacement_file_offset": 522737,
+          "target_file_offset": 702360,
+          "target_rva": 707480,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Artifacts",
+      "references": [
+        {
+          "instruction_file_offset": 522760,
+          "displacement_file_offset": 522763,
+          "target_file_offset": 702384,
+          "target_rva": 707504,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "%d %s",
+      "references": [
+        {
+          "instruction_file_offset": 522907,
+          "displacement_file_offset": 522910,
+          "target_file_offset": 702396,
+          "target_rva": 707516,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 526001,
+          "displacement_file_offset": 526004,
+          "target_file_offset": 702396,
+          "target_rva": 707516,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 553229,
+          "displacement_file_offset": 553232,
+          "target_file_offset": 702396,
+          "target_rva": 707516,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 554347,
+          "displacement_file_offset": 554350,
+          "target_file_offset": 702396,
+          "target_rva": 707516,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 559355,
+          "displacement_file_offset": 559358,
+          "target_file_offset": 702396,
+          "target_rva": 707516,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 560754,
+          "displacement_file_offset": 560757,
+          "target_file_offset": 702396,
+          "target_rva": 707516,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 562609,
+          "displacement_file_offset": 562612,
+          "target_file_offset": 702396,
+          "target_rva": 707516,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 563920,
+          "displacement_file_offset": 563923,
+          "target_file_offset": 702396,
+          "target_rva": 707516,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 564454,
+          "displacement_file_offset": 564457,
+          "target_file_offset": 702396,
+          "target_rva": 707516,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 565782,
+          "displacement_file_offset": 565785,
+          "target_file_offset": 702396,
+          "target_rva": 707516,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 566891,
+          "displacement_file_offset": 566894,
+          "target_file_offset": 702396,
+          "target_rva": 707516,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Aura",
+      "references": [
+        {
+          "instruction_file_offset": 523833,
+          "displacement_file_offset": 523836,
+          "target_file_offset": 702188,
+          "target_rva": 707308,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 531036,
+          "displacement_file_offset": 531039,
+          "target_file_offset": 702188,
+          "target_rva": 707308,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 557973,
+          "displacement_file_offset": 557976,
+          "target_file_offset": 702188,
+          "target_rva": 707308,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Play %d",
+      "references": [
+        {
+          "instruction_file_offset": 523959,
+          "displacement_file_offset": 523962,
+          "target_file_offset": 702856,
+          "target_rva": 707976,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 558093,
+          "displacement_file_offset": 558096,
+          "target_file_offset": 702856,
+          "target_rva": 707976,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Add %d",
+      "references": [
+        {
+          "instruction_file_offset": 524084,
+          "displacement_file_offset": 524087,
+          "target_file_offset": 702864,
+          "target_rva": 707984,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 541240,
+          "displacement_file_offset": 541243,
+          "target_file_offset": 702864,
+          "target_rva": 707984,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 558204,
+          "displacement_file_offset": 558207,
+          "target_file_offset": 702864,
+          "target_rva": 707984,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Active Auras",
+      "references": [
+        {
+          "instruction_file_offset": 524394,
+          "displacement_file_offset": 524397,
+          "target_file_offset": 702872,
+          "target_rva": 707992,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 558435,
+          "displacement_file_offset": 558438,
+          "target_file_offset": 702872,
+          "target_rva": 707992,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Remove %d",
+      "references": [
+        {
+          "instruction_file_offset": 524470,
+          "displacement_file_offset": 524473,
+          "target_file_offset": 702888,
+          "target_rva": 708008,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 558503,
+          "displacement_file_offset": 558506,
+          "target_file_offset": 702888,
+          "target_rva": 708008,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Apply %d %d",
+      "references": [
+        {
+          "instruction_file_offset": 524849,
+          "displacement_file_offset": 524852,
+          "target_file_offset": 703752,
+          "target_rva": 708872,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "race gender",
+      "references": [
+        {
+          "instruction_file_offset": 525822,
+          "displacement_file_offset": 525825,
+          "target_file_offset": 702920,
+          "target_rva": 708040,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Race",
+      "references": [
+        {
+          "instruction_file_offset": 525889,
+          "displacement_file_offset": 525892,
+          "target_file_offset": 702932,
+          "target_rva": 708052,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "RaceOptions",
+      "references": [
+        {
+          "instruction_file_offset": 526122,
+          "displacement_file_offset": 526125,
+          "target_file_offset": 702944,
+          "target_rva": 708064,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Choices",
+      "references": [
+        {
+          "instruction_file_offset": 526773,
+          "displacement_file_offset": 526776,
+          "target_file_offset": 702960,
+          "target_rva": 708080,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "%d %d %s",
+      "references": [
+        {
+          "instruction_file_offset": 526922,
+          "displacement_file_offset": 526925,
+          "target_file_offset": 702968,
+          "target_rva": 708088,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Tabs",
+      "references": [
+        {
+          "instruction_file_offset": 530176,
+          "displacement_file_offset": 530179,
+          "target_file_offset": 702024,
+          "target_rva": 707144,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Welcome to iMorph!",
+      "references": [
+        {
+          "instruction_file_offset": 530259,
+          "displacement_file_offset": 530262,
+          "target_file_offset": 702256,
+          "target_rva": 707376,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Info",
+      "references": [
+        {
+          "instruction_file_offset": 530266,
+          "displacement_file_offset": 530269,
+          "target_file_offset": 702276,
+          "target_rva": 707396,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 549245,
+          "displacement_file_offset": 549248,
+          "target_file_offset": 702276,
+          "target_rva": 707396,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Thanks to our discord boosters!",
+      "references": [
+        {
+          "instruction_file_offset": 530278,
+          "displacement_file_offset": 530281,
+          "target_file_offset": 702288,
+          "target_rva": 707408,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Nitros",
+      "references": [
+        {
+          "instruction_file_offset": 530303,
+          "displacement_file_offset": 530306,
+          "target_file_offset": 702320,
+          "target_rva": 707440,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Character",
+      "references": [
+        {
+          "instruction_file_offset": 530461,
+          "displacement_file_offset": 530464,
+          "target_file_offset": 702032,
+          "target_rva": 707152,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Not in world. Log in to a character to use this tab.",
+      "references": [
+        {
+          "instruction_file_offset": 530488,
+          "displacement_file_offset": 530491,
+          "target_file_offset": 701968,
+          "target_rva": 707088,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 531003,
+          "displacement_file_offset": 531006,
+          "target_file_offset": 701968,
+          "target_rva": 707088,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 531059,
+          "displacement_file_offset": 531062,
+          "target_file_offset": 701968,
+          "target_rva": 707088,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 531133,
+          "displacement_file_offset": 531136,
+          "target_file_offset": 701968,
+          "target_rva": 707088,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 531242,
+          "displacement_file_offset": 531245,
+          "target_file_offset": 701968,
+          "target_rva": 707088,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "CharacterTabs",
+      "references": [
+        {
+          "instruction_file_offset": 530507,
+          "displacement_file_offset": 530510,
+          "target_file_offset": 702048,
+          "target_rva": 707168,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Barbershop",
+      "references": [
+        {
+          "instruction_file_offset": 530530,
+          "displacement_file_offset": 530533,
+          "target_file_offset": 702064,
+          "target_rva": 707184,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Appearances",
+      "references": [
+        {
+          "instruction_file_offset": 530567,
+          "displacement_file_offset": 530570,
+          "target_file_offset": 702080,
+          "target_rva": 707200,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "ItemTabs",
+      "references": [
+        {
+          "instruction_file_offset": 530591,
+          "displacement_file_offset": 530594,
+          "target_file_offset": 702096,
+          "target_rva": 707216,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Items",
+      "references": [
+        {
+          "instruction_file_offset": 530614,
+          "displacement_file_offset": 530617,
+          "target_file_offset": 702108,
+          "target_rva": 707228,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Enchant",
+      "references": [
+        {
+          "instruction_file_offset": 530651,
+          "displacement_file_offset": 530654,
+          "target_file_offset": 702120,
+          "target_rva": 707240,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 531989,
+          "displacement_file_offset": 531992,
+          "target_file_offset": 702120,
+          "target_rva": 707240,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Sets",
+      "references": [
+        {
+          "instruction_file_offset": 530688,
+          "displacement_file_offset": 530691,
+          "target_file_offset": 702128,
+          "target_rva": 707248,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Back",
+      "references": [
+        {
+          "instruction_file_offset": 530747,
+          "displacement_file_offset": 530750,
+          "target_file_offset": 702136,
+          "target_rva": 707256,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552455,
+          "displacement_file_offset": 552458,
+          "target_file_offset": 702136,
+          "target_rva": 707256,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552713,
+          "displacement_file_offset": 552716,
+          "target_file_offset": 702136,
+          "target_rva": 707256,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552842,
+          "displacement_file_offset": 552845,
+          "target_file_offset": 702136,
+          "target_rva": 707256,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Morphs",
+      "references": [
+        {
+          "instruction_file_offset": 530794,
+          "displacement_file_offset": 530797,
+          "target_file_offset": 702144,
+          "target_rva": 707264,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Pet",
+      "references": [
+        {
+          "instruction_file_offset": 530844,
+          "displacement_file_offset": 530847,
+          "target_file_offset": 702152,
+          "target_rva": 707272,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "ShapeShift",
+      "references": [
+        {
+          "instruction_file_offset": 530896,
+          "displacement_file_offset": 530899,
+          "target_file_offset": 702160,
+          "target_rva": 707280,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Title",
+      "references": [
+        {
+          "instruction_file_offset": 530933,
+          "displacement_file_offset": 530936,
+          "target_file_offset": 702172,
+          "target_rva": 707292,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 565606,
+          "displacement_file_offset": 565609,
+          "target_file_offset": 702172,
+          "target_rva": 707292,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Mount",
+      "references": [
+        {
+          "instruction_file_offset": 530980,
+          "displacement_file_offset": 530983,
+          "target_file_offset": 702180,
+          "target_rva": 707300,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 556232,
+          "displacement_file_offset": 556235,
+          "target_file_offset": 702180,
+          "target_rva": 707300,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Swap",
+      "references": [
+        {
+          "instruction_file_offset": 531110,
+          "displacement_file_offset": 531113,
+          "target_file_offset": 702196,
+          "target_rva": 707316,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "SwapTabs",
+      "references": [
+        {
+          "instruction_file_offset": 531149,
+          "displacement_file_offset": 531152,
+          "target_file_offset": 702208,
+          "target_rva": 707328,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Spells",
+      "references": [
+        {
+          "instruction_file_offset": 531168,
+          "displacement_file_offset": 531171,
+          "target_file_offset": 702220,
+          "target_rva": 707340,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 562469,
+          "displacement_file_offset": 562472,
+          "target_file_offset": 702220,
+          "target_rva": 707340,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "World",
+      "references": [
+        {
+          "instruction_file_offset": 531215,
+          "displacement_file_offset": 531218,
+          "target_file_offset": 702228,
+          "target_rva": 707348,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Hour",
+      "references": [
+        {
+          "instruction_file_offset": 531308,
+          "displacement_file_offset": 531311,
+          "target_file_offset": 703088,
+          "target_rva": 708208,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Minute",
+      "references": [
+        {
+          "instruction_file_offset": 531383,
+          "displacement_file_offset": 531386,
+          "target_file_offset": 703096,
+          "target_rva": 708216,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Intensity",
+      "references": [
+        {
+          "instruction_file_offset": 531463,
+          "displacement_file_offset": 531466,
+          "target_file_offset": 703000,
+          "target_rva": 708120,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Weather",
+      "references": [
+        {
+          "instruction_file_offset": 531485,
+          "displacement_file_offset": 531488,
+          "target_file_offset": 703016,
+          "target_rva": 708136,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Misc",
+      "references": [
+        {
+          "instruction_file_offset": 531746,
+          "displacement_file_offset": 531749,
+          "target_file_offset": 702236,
+          "target_rva": 707356,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Housing",
+      "references": [
+        {
+          "instruction_file_offset": 531815,
+          "displacement_file_offset": 531818,
+          "target_file_offset": 702248,
+          "target_rva": 707368,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Main hand",
+      "references": [
+        {
+          "instruction_file_offset": 531947,
+          "displacement_file_offset": 531950,
+          "target_file_offset": 702328,
+          "target_rva": 707448,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Off hand",
+      "references": [
+        {
+          "instruction_file_offset": 531963,
+          "displacement_file_offset": 531966,
+          "target_file_offset": 702344,
+          "target_rva": 707464,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Home Name",
+      "references": [
+        {
+          "instruction_file_offset": 532995,
+          "displacement_file_offset": 532998,
+          "target_file_offset": 703768,
+          "target_rva": 708888,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Save Home",
+      "references": [
+        {
+          "instruction_file_offset": 533021,
+          "displacement_file_offset": 533024,
+          "target_file_offset": 703784,
+          "target_rva": 708904,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "modelId",
+      "references": [
+        {
+          "instruction_file_offset": 533248,
+          "displacement_file_offset": 533251,
+          "target_file_offset": 703800,
+          "target_rva": 708920,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 535606,
+          "displacement_file_offset": 535609,
+          "target_file_offset": 703800,
+          "target_rva": 708920,
+          "opcode": "MOV"
+        },
+        {
+          "instruction_file_offset": 542100,
+          "displacement_file_offset": 542103,
+          "target_file_offset": 703800,
+          "target_rva": 708920,
+          "opcode": "MOV"
+        },
+        {
+          "instruction_file_offset": 543821,
+          "displacement_file_offset": 543824,
+          "target_file_offset": 703800,
+          "target_rva": 708920,
+          "opcode": "MOV"
+        }
+      ]
+    },
+    {
+      "string": "spellVisualKitId",
+      "references": [
+        {
+          "instruction_file_offset": 533330,
+          "displacement_file_offset": 533333,
+          "target_file_offset": 703808,
+          "target_rva": 708928,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "yaw",
+      "references": [
+        {
+          "instruction_file_offset": 533669,
+          "displacement_file_offset": 533672,
+          "target_file_offset": 703840,
+          "target_rva": 708960,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 537488,
+          "displacement_file_offset": 537491,
+          "target_file_offset": 703840,
+          "target_rva": 708960,
+          "opcode": "MOV"
+        },
+        {
+          "instruction_file_offset": 549479,
+          "displacement_file_offset": 549482,
+          "target_file_offset": 703840,
+          "target_rva": 708960,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "pitch",
+      "references": [
+        {
+          "instruction_file_offset": 533754,
+          "displacement_file_offset": 533757,
+          "target_file_offset": 703844,
+          "target_rva": 708964,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 538050,
+          "displacement_file_offset": 538053,
+          "target_file_offset": 703844,
+          "target_rva": 708964,
+          "opcode": "MOV"
+        },
+        {
+          "instruction_file_offset": 549542,
+          "displacement_file_offset": 549545,
+          "target_file_offset": 703844,
+          "target_rva": 708964,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "roll",
+      "references": [
+        {
+          "instruction_file_offset": 533839,
+          "displacement_file_offset": 533842,
+          "target_file_offset": 703852,
+          "target_rva": 708972,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 538343,
+          "displacement_file_offset": 538346,
+          "target_file_offset": 703852,
+          "target_rva": 708972,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 549605,
+          "displacement_file_offset": 549608,
+          "target_file_offset": 703852,
+          "target_rva": 708972,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "s_x",
+      "references": [
+        {
+          "instruction_file_offset": 533924,
+          "displacement_file_offset": 533927,
+          "target_file_offset": 703860,
+          "target_rva": 708980,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 538757,
+          "displacement_file_offset": 538760,
+          "target_file_offset": 703860,
+          "target_rva": 708980,
+          "opcode": "MOV"
+        }
+      ]
+    },
+    {
+      "string": "s_y",
+      "references": [
+        {
+          "instruction_file_offset": 534009,
+          "displacement_file_offset": 534012,
+          "target_file_offset": 703864,
+          "target_rva": 708984,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 539325,
+          "displacement_file_offset": 539328,
+          "target_file_offset": 703864,
+          "target_rva": 708984,
+          "opcode": "MOV"
+        }
+      ]
+    },
+    {
+      "string": "s_z",
+      "references": [
+        {
+          "instruction_file_offset": 534094,
+          "displacement_file_offset": 534097,
+          "target_file_offset": 703868,
+          "target_rva": 708988,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 539885,
+          "displacement_file_offset": 539888,
+          "target_file_offset": 703868,
+          "target_rva": 708988,
+          "opcode": "MOV"
+        }
+      ]
+    },
+    {
+      "string": "modeles",
+      "references": [
+        {
+          "instruction_file_offset": 534306,
+          "displacement_file_offset": 534309,
+          "target_file_offset": 703872,
+          "target_rva": 708992,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 535333,
+          "displacement_file_offset": 535336,
+          "target_file_offset": 703872,
+          "target_rva": 708992,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 543011,
+          "displacement_file_offset": 543014,
+          "target_file_offset": 703872,
+          "target_rva": 708992,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 543607,
+          "displacement_file_offset": 543610,
+          "target_file_offset": 703872,
+          "target_rva": 708992,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "%s.json",
+      "references": [
+        {
+          "instruction_file_offset": 534428,
+          "displacement_file_offset": 534431,
+          "target_file_offset": 703912,
+          "target_rva": 709032,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Clear Home",
+      "references": [
+        {
+          "instruction_file_offset": 534693,
+          "displacement_file_offset": 534696,
+          "target_file_offset": 703920,
+          "target_rva": 709040,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Refresh Homes",
+      "references": [
+        {
+          "instruction_file_offset": 534809,
+          "displacement_file_offset": 534812,
+          "target_file_offset": 703936,
+          "target_rva": 709056,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Homes",
+      "references": [
+        {
+          "instruction_file_offset": 534939,
+          "displacement_file_offset": 534942,
+          "target_file_offset": 703952,
+          "target_rva": 709072,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": ".json",
+      "references": [
+        {
+          "instruction_file_offset": 535059,
+          "displacement_file_offset": 535062,
+          "target_file_offset": 703960,
+          "target_rva": 709080,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "List All Objects",
+      "references": [
+        {
+          "instruction_file_offset": 540915,
+          "displacement_file_offset": 540918,
+          "target_file_offset": 704000,
+          "target_rva": 709120,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Favorite Name",
+      "references": [
+        {
+          "instruction_file_offset": 541000,
+          "displacement_file_offset": 541003,
+          "target_file_offset": 704024,
+          "target_rva": 709144,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Filter Id",
+      "references": [
+        {
+          "instruction_file_offset": 541036,
+          "displacement_file_offset": 541039,
+          "target_file_offset": 704040,
+          "target_rva": 709160,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Objects",
+      "references": [
+        {
+          "instruction_file_offset": 541062,
+          "displacement_file_offset": 541065,
+          "target_file_offset": 704056,
+          "target_rva": 709176,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Create!",
+      "references": [
+        {
+          "instruction_file_offset": 541413,
+          "displacement_file_offset": 541416,
+          "target_file_offset": 704064,
+          "target_rva": 709184,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 545393,
+          "displacement_file_offset": 545396,
+          "target_file_offset": 704064,
+          "target_rva": 709184,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Add Fav %d (%d)",
+      "references": [
+        {
+          "instruction_file_offset": 541614,
+          "displacement_file_offset": 541617,
+          "target_file_offset": 704080,
+          "target_rva": 709200,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Refresh Favorites",
+      "references": [
+        {
+          "instruction_file_offset": 541821,
+          "displacement_file_offset": 541824,
+          "target_file_offset": 704096,
+          "target_rva": 709216,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Save Favorite",
+      "references": [
+        {
+          "instruction_file_offset": 541883,
+          "displacement_file_offset": 541886,
+          "target_file_offset": 704120,
+          "target_rva": 709240,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Favorite Objects",
+      "references": [
+        {
+          "instruction_file_offset": 544479,
+          "displacement_file_offset": 544482,
+          "target_file_offset": 704240,
+          "target_rva": 709360,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Found!",
+      "references": [
+        {
+          "instruction_file_offset": 546433,
+          "displacement_file_offset": 546436,
+          "target_file_offset": 704264,
+          "target_rva": 709384,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Using model data!",
+      "references": [
+        {
+          "instruction_file_offset": 546472,
+          "displacement_file_offset": 546475,
+          "target_file_offset": 704272,
+          "target_rva": 709392,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Move!",
+      "references": [
+        {
+          "instruction_file_offset": 547133,
+          "displacement_file_offset": 547136,
+          "target_file_offset": 704292,
+          "target_rva": 709412,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Overlay",
+      "references": [
+        {
+          "instruction_file_offset": 547901,
+          "displacement_file_offset": 547904,
+          "target_file_offset": 704304,
+          "target_rva": 709424,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "* <<",
+      "references": [
+        {
+          "instruction_file_offset": 548417,
+          "displacement_file_offset": 548420,
+          "target_file_offset": 704312,
+          "target_rva": 709432,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Toggle",
+      "references": [
+        {
+          "instruction_file_offset": 548499,
+          "displacement_file_offset": 548502,
+          "target_file_offset": 704320,
+          "target_rva": 709440,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Toggle ID",
+      "references": [
+        {
+          "instruction_file_offset": 548544,
+          "displacement_file_offset": 548547,
+          "target_file_offset": 704328,
+          "target_rva": 709448,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Grid Test",
+      "references": [
+        {
+          "instruction_file_offset": 548615,
+          "displacement_file_offset": 548618,
+          "target_file_offset": 704344,
+          "target_rva": 709464,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "scale1",
+      "references": [
+        {
+          "instruction_file_offset": 549293,
+          "displacement_file_offset": 549296,
+          "target_file_offset": 704356,
+          "target_rva": 709476,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "scale2",
+      "references": [
+        {
+          "instruction_file_offset": 549350,
+          "displacement_file_offset": 549353,
+          "target_file_offset": 704364,
+          "target_rva": 709484,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "scale3",
+      "references": [
+        {
+          "instruction_file_offset": 549407,
+          "displacement_file_offset": 549410,
+          "target_file_offset": 704372,
+          "target_rva": 709492,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Move",
+      "references": [
+        {
+          "instruction_file_offset": 549997,
+          "displacement_file_offset": 550000,
+          "target_file_offset": 704380,
+          "target_rva": 709500,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Move To Player",
+      "references": [
+        {
+          "instruction_file_offset": 550053,
+          "displacement_file_offset": 550056,
+          "target_file_offset": 704392,
+          "target_rva": 709512,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Duplicate",
+      "references": [
+        {
+          "instruction_file_offset": 550169,
+          "displacement_file_offset": 550172,
+          "target_file_offset": 704408,
+          "target_rva": 709528,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Active Effects",
+      "references": [
+        {
+          "instruction_file_offset": 551614,
+          "displacement_file_offset": 551617,
+          "target_file_offset": 703680,
+          "target_rva": 708800,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "itemID %d, displayID %d, visualKit %d, nameID %d",
+      "references": [
+        {
+          "instruction_file_offset": 551701,
+          "displacement_file_offset": 551704,
+          "target_file_offset": 703696,
+          "target_rva": 708816,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "split shoulders",
+      "references": [
+        {
+          "instruction_file_offset": 552263,
+          "displacement_file_offset": 552266,
+          "target_file_offset": 702624,
+          "target_rva": 707744,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "edit left",
+      "references": [
+        {
+          "instruction_file_offset": 552299,
+          "displacement_file_offset": 552302,
+          "target_file_offset": 702640,
+          "target_rva": 707760,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "edit right",
+      "references": [
+        {
+          "instruction_file_offset": 552306,
+          "displacement_file_offset": 552309,
+          "target_file_offset": 702656,
+          "target_rva": 707776,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Item Types",
+      "references": [
+        {
+          "instruction_file_offset": 552343,
+          "displacement_file_offset": 552346,
+          "target_file_offset": 702672,
+          "target_rva": 707792,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Head",
+      "references": [
+        {
+          "instruction_file_offset": 552378,
+          "displacement_file_offset": 552381,
+          "target_file_offset": 702512,
+          "target_rva": 707632,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "OffHand",
+      "references": [
+        {
+          "instruction_file_offset": 552385,
+          "displacement_file_offset": 552388,
+          "target_file_offset": 702608,
+          "target_rva": 707728,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552724,
+          "displacement_file_offset": 552727,
+          "target_file_offset": 702608,
+          "target_rva": 707728,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552857,
+          "displacement_file_offset": 552860,
+          "target_file_offset": 702608,
+          "target_rva": 707728,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Shoulder",
+      "references": [
+        {
+          "instruction_file_offset": 552392,
+          "displacement_file_offset": 552395,
+          "target_file_offset": 702520,
+          "target_rva": 707640,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Shirt",
+      "references": [
+        {
+          "instruction_file_offset": 552399,
+          "displacement_file_offset": 552402,
+          "target_file_offset": 702532,
+          "target_rva": 707652,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Chest",
+      "references": [
+        {
+          "instruction_file_offset": 552406,
+          "displacement_file_offset": 552409,
+          "target_file_offset": 702540,
+          "target_rva": 707660,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552607,
+          "displacement_file_offset": 552610,
+          "target_file_offset": 702540,
+          "target_rva": 707660,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552807,
+          "displacement_file_offset": 552810,
+          "target_file_offset": 702540,
+          "target_rva": 707660,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Waist",
+      "references": [
+        {
+          "instruction_file_offset": 552413,
+          "displacement_file_offset": 552416,
+          "target_file_offset": 702548,
+          "target_rva": 707668,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552630,
+          "displacement_file_offset": 552633,
+          "target_file_offset": 702548,
+          "target_rva": 707668,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552800,
+          "displacement_file_offset": 552803,
+          "target_file_offset": 702548,
+          "target_rva": 707668,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Legs",
+      "references": [
+        {
+          "instruction_file_offset": 552420,
+          "displacement_file_offset": 552423,
+          "target_file_offset": 702556,
+          "target_rva": 707676,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552646,
+          "displacement_file_offset": 552649,
+          "target_file_offset": 702556,
+          "target_rva": 707676,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552814,
+          "displacement_file_offset": 552817,
+          "target_file_offset": 702556,
+          "target_rva": 707676,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Feet",
+      "references": [
+        {
+          "instruction_file_offset": 552427,
+          "displacement_file_offset": 552430,
+          "target_file_offset": 702564,
+          "target_rva": 707684,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552666,
+          "displacement_file_offset": 552669,
+          "target_file_offset": 702564,
+          "target_rva": 707684,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552821,
+          "displacement_file_offset": 552824,
+          "target_file_offset": 702564,
+          "target_rva": 707684,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Wrist",
+      "references": [
+        {
+          "instruction_file_offset": 552434,
+          "displacement_file_offset": 552437,
+          "target_file_offset": 702572,
+          "target_rva": 707692,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552686,
+          "displacement_file_offset": 552689,
+          "target_file_offset": 702572,
+          "target_rva": 707692,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552828,
+          "displacement_file_offset": 552831,
+          "target_file_offset": 702572,
+          "target_rva": 707692,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Hands",
+      "references": [
+        {
+          "instruction_file_offset": 552441,
+          "displacement_file_offset": 552444,
+          "target_file_offset": 702580,
+          "target_rva": 707700,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552702,
+          "displacement_file_offset": 552705,
+          "target_file_offset": 702580,
+          "target_rva": 707700,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552835,
+          "displacement_file_offset": 552838,
+          "target_file_offset": 702580,
+          "target_rva": 707700,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "MainHand",
+      "references": [
+        {
+          "instruction_file_offset": 552448,
+          "displacement_file_offset": 552451,
+          "target_file_offset": 702592,
+          "target_rva": 707712,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Tabard",
+      "references": [
+        {
+          "instruction_file_offset": 552471,
+          "displacement_file_offset": 552474,
+          "target_file_offset": 702616,
+          "target_rva": 707736,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 552735,
+          "displacement_file_offset": 552738,
+          "target_file_offset": 702616,
+          "target_rva": 707736,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Item Type",
+      "references": [
+        {
+          "instruction_file_offset": 552907,
+          "displacement_file_offset": 552910,
+          "target_file_offset": 702688,
+          "target_rva": 707808,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "ItemSet Version",
+      "references": [
+        {
+          "instruction_file_offset": 553778,
+          "displacement_file_offset": 553781,
+          "target_file_offset": 702464,
+          "target_rva": 707584,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Play##itemset",
+      "references": [
+        {
+          "instruction_file_offset": 553838,
+          "displacement_file_offset": 553841,
+          "target_file_offset": 702480,
+          "target_rva": 707600,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Set",
+      "references": [
+        {
+          "instruction_file_offset": 554119,
+          "displacement_file_offset": 554122,
+          "target_file_offset": 702496,
+          "target_rva": 707616,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 557171,
+          "displacement_file_offset": 557174,
+          "target_file_offset": 702496,
+          "target_rva": 707616,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "ItemSet",
+      "references": [
+        {
+          "instruction_file_offset": 554263,
+          "displacement_file_offset": 554266,
+          "target_file_offset": 702504,
+          "target_rva": 707624,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "%s .ver %d.%d.%d",
+      "references": [
+        {
+          "instruction_file_offset": 554762,
+          "displacement_file_offset": 554765,
+          "target_file_offset": 703608,
+          "target_rva": 708728,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "ver",
+      "references": [
+        {
+          "instruction_file_offset": 554777,
+          "displacement_file_offset": 554780,
+          "target_file_offset": 703628,
+          "target_rva": 708748,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "FAILED",
+      "references": [
+        {
+          "instruction_file_offset": 554806,
+          "displacement_file_offset": 554809,
+          "target_file_offset": 703596,
+          "target_rva": 708716,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "OK",
+      "references": [
+        {
+          "instruction_file_offset": 554818,
+          "displacement_file_offset": 554821,
+          "target_file_offset": 703592,
+          "target_rva": 708712,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "hooked",
+      "references": [
+        {
+          "instruction_file_offset": 554836,
+          "displacement_file_offset": 554839,
+          "target_file_offset": 703632,
+          "target_rva": 708752,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "%s %.2f",
+      "references": [
+        {
+          "instruction_file_offset": 554934,
+          "displacement_file_offset": 554937,
+          "target_file_offset": 703640,
+          "target_rva": 708760,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "update",
+      "references": [
+        {
+          "instruction_file_offset": 554947,
+          "displacement_file_offset": 554950,
+          "target_file_offset": 703648,
+          "target_rva": 708768,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "model",
+      "references": [
+        {
+          "instruction_file_offset": 555027,
+          "displacement_file_offset": 555030,
+          "target_file_offset": 703656,
+          "target_rva": 708776,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "ownedcore",
+      "references": [
+        {
+          "instruction_file_offset": 555100,
+          "displacement_file_offset": 555103,
+          "target_file_offset": 703664,
+          "target_rva": 708784,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Play NPC",
+      "references": [
+        {
+          "instruction_file_offset": 556440,
+          "displacement_file_offset": 556443,
+          "target_file_offset": 702704,
+          "target_rva": 707824,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "NPC Mount",
+      "references": [
+        {
+          "instruction_file_offset": 556741,
+          "displacement_file_offset": 556744,
+          "target_file_offset": 702720,
+          "target_rva": 707840,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Npc",
+      "references": [
+        {
+          "instruction_file_offset": 557301,
+          "displacement_file_offset": 557304,
+          "target_file_offset": 702900,
+          "target_rva": 708020,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "%d -> %d",
+      "references": [
+        {
+          "instruction_file_offset": 557382,
+          "displacement_file_offset": 557385,
+          "target_file_offset": 702904,
+          "target_rva": 708024,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Models",
+      "references": [
+        {
+          "instruction_file_offset": 557741,
+          "displacement_file_offset": 557744,
+          "target_file_offset": 702844,
+          "target_rva": 707964,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "ScreenEffect",
+      "references": [
+        {
+          "instruction_file_offset": 559175,
+          "displacement_file_offset": 559178,
+          "target_file_offset": 702984,
+          "target_rva": 708104,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Select Current",
+      "references": [
+        {
+          "instruction_file_offset": 560510,
+          "displacement_file_offset": 560513,
+          "target_file_offset": 702760,
+          "target_rva": 707880,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Forms",
+      "references": [
+        {
+          "instruction_file_offset": 560567,
+          "displacement_file_offset": 560570,
+          "target_file_offset": 702776,
+          "target_rva": 707896,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "%d %s => %d",
+      "references": [
+        {
+          "instruction_file_offset": 560735,
+          "displacement_file_offset": 560738,
+          "target_file_offset": 702832,
+          "target_rva": 707952,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "(error) error SpellShapeshiftFormDB max index",
+      "references": [
+        {
+          "instruction_file_offset": 560837,
+          "displacement_file_offset": 560840,
+          "target_file_offset": 702784,
+          "target_rva": 707904,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Clear Sky",
+      "references": [
+        {
+          "instruction_file_offset": 561252,
+          "displacement_file_offset": 561255,
+          "target_file_offset": 703024,
+          "target_rva": 708144,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Sky",
+      "references": [
+        {
+          "instruction_file_offset": 561612,
+          "displacement_file_offset": 561615,
+          "target_file_offset": 703036,
+          "target_rva": 708156,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Clear Skybox",
+      "references": [
+        {
+          "instruction_file_offset": 561886,
+          "displacement_file_offset": 561889,
+          "target_file_offset": 703040,
+          "target_rva": 708160,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Search Skybox",
+      "references": [
+        {
+          "instruction_file_offset": 561949,
+          "displacement_file_offset": 561952,
+          "target_file_offset": 703056,
+          "target_rva": 708176,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Skybox",
+      "references": [
+        {
+          "instruction_file_offset": 561971,
+          "displacement_file_offset": 561974,
+          "target_file_offset": 703072,
+          "target_rva": 708192,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "%s %d",
+      "references": [
+        {
+          "instruction_file_offset": 562106,
+          "displacement_file_offset": 562109,
+          "target_file_offset": 703080,
+          "target_rva": 708200,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 563615,
+          "displacement_file_offset": 563618,
+          "target_file_offset": 703080,
+          "target_rva": 708200,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Local Spells",
+      "references": [
+        {
+          "instruction_file_offset": 562404,
+          "displacement_file_offset": 562407,
+          "target_file_offset": 703104,
+          "target_rva": 708224,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Spell %s -> %s",
+      "references": [
+        {
+          "instruction_file_offset": 563220,
+          "displacement_file_offset": 563223,
+          "target_file_offset": 703120,
+          "target_rva": 708240,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "newSpell",
+      "references": [
+        {
+          "instruction_file_offset": 563227,
+          "displacement_file_offset": 563230,
+          "target_file_offset": 703136,
+          "target_rva": 708256,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Flags",
+      "references": [
+        {
+          "instruction_file_offset": 563239,
+          "displacement_file_offset": 563242,
+          "target_file_offset": 703148,
+          "target_rva": 708268,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "MissileAttachment",
+      "references": [
+        {
+          "instruction_file_offset": 563265,
+          "displacement_file_offset": 563268,
+          "target_file_offset": 703160,
+          "target_rva": 708280,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Has Options",
+      "references": [
+        {
+          "instruction_file_offset": 563277,
+          "displacement_file_offset": 563280,
+          "target_file_offset": 703480,
+          "target_rva": 708600,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "MissileDestinationAttachment",
+      "references": [
+        {
+          "instruction_file_offset": 563284,
+          "displacement_file_offset": 563287,
+          "target_file_offset": 703184,
+          "target_rva": 708304,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "MissileCastPositionerID",
+      "references": [
+        {
+          "instruction_file_offset": 563296,
+          "displacement_file_offset": 563299,
+          "target_file_offset": 703216,
+          "target_rva": 708336,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "MissileImpactPositionerID",
+      "references": [
+        {
+          "instruction_file_offset": 563308,
+          "displacement_file_offset": 563311,
+          "target_file_offset": 703240,
+          "target_rva": 708360,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "MissileTargetingKit",
+      "references": [
+        {
+          "instruction_file_offset": 563320,
+          "displacement_file_offset": 563323,
+          "target_file_offset": 703272,
+          "target_rva": 708392,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "HostileSpellVisualID",
+      "references": [
+        {
+          "instruction_file_offset": 563332,
+          "displacement_file_offset": 563335,
+          "target_file_offset": 703296,
+          "target_rva": 708416,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "CasterSpellVisualID",
+      "references": [
+        {
+          "instruction_file_offset": 563344,
+          "displacement_file_offset": 563347,
+          "target_file_offset": 703320,
+          "target_rva": 708440,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "SpellVisualMissileSetID",
+      "references": [
+        {
+          "instruction_file_offset": 563356,
+          "displacement_file_offset": 563359,
+          "target_file_offset": 703344,
+          "target_rva": 708464,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "LowViolenceSpellVisualID",
+      "references": [
+        {
+          "instruction_file_offset": 563367,
+          "displacement_file_offset": 563370,
+          "target_file_offset": 703368,
+          "target_rva": 708488,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "RaidSpellVisualMissileSetID",
+      "references": [
+        {
+          "instruction_file_offset": 563378,
+          "displacement_file_offset": 563381,
+          "target_file_offset": 703400,
+          "target_rva": 708520,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "ReducedUnexpectedCameraMovementSpellVisualID",
+      "references": [
+        {
+          "instruction_file_offset": 563389,
+          "displacement_file_offset": 563392,
+          "target_file_offset": 703432,
+          "target_rva": 708552,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Target Spells",
+      "references": [
+        {
+          "instruction_file_offset": 563714,
+          "displacement_file_offset": 563717,
+          "target_file_offset": 703496,
+          "target_rva": 708616,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "NewSpells",
+      "references": [
+        {
+          "instruction_file_offset": 563746,
+          "displacement_file_offset": 563749,
+          "target_file_offset": 703512,
+          "target_rva": 708632,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "(info) selectedSpellId %d",
+      "references": [
+        {
+          "instruction_file_offset": 564071,
+          "displacement_file_offset": 564074,
+          "target_file_offset": 703528,
+          "target_rva": 708648,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 564768,
+          "displacement_file_offset": 564771,
+          "target_file_offset": 703528,
+          "target_rva": 708648,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "(info) updated",
+      "references": [
+        {
+          "instruction_file_offset": 564231,
+          "displacement_file_offset": 564234,
+          "target_file_offset": 703560,
+          "target_rva": 708680,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 564934,
+          "displacement_file_offset": 564937,
+          "target_file_offset": 703560,
+          "target_rva": 708680,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "(info) added",
+      "references": [
+        {
+          "instruction_file_offset": 564253,
+          "displacement_file_offset": 564256,
+          "target_file_offset": 703576,
+          "target_rva": 708696,
+          "opcode": "LEA"
+        },
+        {
+          "instruction_file_offset": 564956,
+          "displacement_file_offset": 564959,
+          "target_file_offset": 703576,
+          "target_rva": 708696,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Learn fx",
+      "references": [
+        {
+          "instruction_file_offset": 565437,
+          "displacement_file_offset": 565440,
+          "target_file_offset": 702736,
+          "target_rva": 707856,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Pre",
+      "references": [
+        {
+          "instruction_file_offset": 565492,
+          "displacement_file_offset": 565495,
+          "target_file_offset": 702748,
+          "target_rva": 707868,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Post",
+      "references": [
+        {
+          "instruction_file_offset": 565568,
+          "displacement_file_offset": 565571,
+          "target_file_offset": 702752,
+          "target_rva": 707872,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Play##transmog",
+      "references": [
+        {
+          "instruction_file_offset": 566357,
+          "displacement_file_offset": 566360,
+          "target_file_offset": 702408,
+          "target_rva": 707528,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Transmog Version",
+      "references": [
+        {
+          "instruction_file_offset": 566618,
+          "displacement_file_offset": 566621,
+          "target_file_offset": 702424,
+          "target_rva": 707544,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Mog",
+      "references": [
+        {
+          "instruction_file_offset": 566653,
+          "displacement_file_offset": 566656,
+          "target_file_offset": 702444,
+          "target_rva": 707564,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "Transmog",
+      "references": [
+        {
+          "instruction_file_offset": 566802,
+          "displacement_file_offset": 566805,
+          "target_file_offset": 702448,
+          "target_rva": 707568,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "(info) IsAddOnLoaded",
+      "references": [
+        {
+          "instruction_file_offset": 569239,
+          "displacement_file_offset": 569242,
+          "target_file_offset": 704680,
+          "target_rva": 709800,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "(info) hash resource hash: %d, on disk hash: %d, %p %p, %d %d",
+      "references": [
+        {
+          "instruction_file_offset": 570972,
+          "displacement_file_offset": 570975,
+          "target_file_offset": 704448,
+          "target_rva": 709568,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "(error) home %s not loaded: %s",
+      "references": [
+        {
+          "instruction_file_offset": 638989,
+          "displacement_file_offset": 638992,
+          "target_file_offset": 703968,
+          "target_rva": 709088,
+          "opcode": "LEA"
+        }
+      ]
+    },
+    {
+      "string": "(error) favoriteModels.json not loaded: %s",
+      "references": [
+        {
+          "instruction_file_offset": 639069,
+          "displacement_file_offset": 639072,
+          "target_file_offset": 704192,
+          "target_rva": 709312,
+          "opcode": "LEA"
+        }
+      ]
+    }
+  ]
+}
