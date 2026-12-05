@@ -14,7 +14,8 @@
     "The entries are candidate visible labels; some values may be internal IDs, diagnostics, or version-specific control labels and need in-game confirmation.",
     "Dear ImGui labels that contain ## suffixes must preserve the suffix because it is an internal widget ID.",
     "Formatting placeholders such as %d and %s must be preserved exactly.",
-    "Replacing text bytes alone will not make the menu display Chinese. A CJK-capable ImGui font and safe runtime string redirection are still required."
+    "Replacing text bytes alone will not make the menu display Chinese. A CJK-capable ImGui font and safe runtime string redirection are still required.",
+    "Additional options/settings labels were added after expanding the inspected string region to include the preceding Options block."
   ],
   "translations": {
     "Not in world. Log in to a character to use this tab.": "当前不在游戏世界中。请先登录角色，再使用此标签页。",
@@ -145,6 +146,20 @@
     "Grid Test": "网格测试",
     "Move": "移动",
     "Move To Player": "移动到玩家位置",
-    "Duplicate": "复制"
+    "Duplicate": "复制",
+    "Options": "选项",
+    "toggle_key": "切换快捷键",
+    "display_on_load": "启动时显示",
+    "DB Event": "数据库事件",
+    "ids": "ID 列表",
+    "delay": "延迟",
+    "Play": "播放",
+    "Stop Event": "停止事件",
+    "version": "版本",
+    "gridX": "网格 X",
+    "gridY": "网格 Y",
+    "gridSize": "网格大小",
+    "NITROS": "Nitro 支持者",
+    "newSpell": "新法术"
   }
 }
