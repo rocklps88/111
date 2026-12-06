@@ -2,12 +2,15 @@
   "title": "iMorph Forever 1.5.353 — 简体中文 UI 词条",
   "build": "Forever 1.60.1.71309 / iMorph 1.5.353 menu",
   "source_file": "iMorph.dll (extracted from the ZIP supplied by the user)",
-  "status": "translation-glossary-only; not an installable patch",
+  "status": "translation-glossary-and-patcher-builder-available; 126 strings were successfully rewritten in automated static patch construction; runtime-in-game verification pending",
   "verified_binary_findings": [
     "The target DLL contains ImGui DX12 and Win32 backend markers: imgui_impl_dx12 and imgui_impl_win32.",
     "The target DLL contains DirectX 12 / DXGI initialization markers, including D3D12CreateDevice and Present.",
     "The only identified ImGui font-name marker is ProggyClean.ttf; no separate CJK font file was found in the DLL resources.",
-    "The DLL resources include embedded LUA 101/102 resources matching iMorphNet.lua and iMorphNet.toc; no standalone UI language file was found."
+    "The DLL resources include embedded LUA 101/102 resources matching iMorphNet.lua and iMorphNet.toc; no standalone UI language file was found.",
+    "The exact-build font initialization Base85 pointer at file offset 0x4C204 targets two bytes into the original embedded Base85 string; the glyph-range pointer is at 0x4C1C8.",
+    "A local-font patch builder appends a read-only .l10n PE section with a subsetted TrueType font, ImGui Base85 data, 16-bit glyph ranges, and translated UTF-8 labels.",
+    "Automated static construction passed for the exact original ZIP: 126 translated strings, 165 rewritten LEA references, and 413 font glyphs. No in-game runtime test has been performed."
   ],
   "notes": [
     "This dictionary was extracted and translated from strings embedded in the exact 1.5.353 DLL.",
@@ -15,7 +18,10 @@
     "Dear ImGui labels that contain ## suffixes must preserve the suffix because it is an internal widget ID.",
     "Formatting placeholders such as %d and %s must be preserved exactly.",
     "Replacing text bytes alone will not make the menu display Chinese. A CJK-capable ImGui font and safe runtime string redirection are still required.",
-    "Additional options/settings labels were added after expanding the inspected string region to include the preceding Options block."
+    "Additional options/settings labels were added after expanding the inspected string region to include the preceding Options block.",
+    "The Windows patch-builder executable and its bundled translation/xref data are available in the generated Windows package.",
+    "The patcher uses only validated LEA string-address references; candidate MOV references are intentionally left unchanged to avoid altering potential internal identifiers.",
+    "The current automated result is static construction only. Users should back up the original DLL and test in-game before relying on the patch."
   ],
   "translations": {
     "Not in world. Log in to a character to use this tab.": "当前不在游戏世界中。请先登录角色，再使用此标签页。",
