@@ -42,3 +42,25 @@
 - `iMorph-1.5.353-ui-strings-zh-CN.json`：已提交，129 条提取词条及简体中文译文。仅是翻译素材，不是安装包。
 - 旧文件 `iMorph-zh-CN-translation-draft.json`：较早的初步翻译草稿；新文件更准确。
 - 尚未生成可安装补丁。原因是菜单 label 的机器码交叉引用和 ImGui 字体 atlas 初始化点尚未确认。
+
+
+## 2026-12-06 progress: patch builder and automated verification
+
+A Windows x64 patch-builder is now available at `tools/imorph_zhcn_patcher.py`; the self-contained Windows EXE package is built by GitHub Actions.
+
+### Additional exact-build findings
+
+- The native font initializer's Base85 pointer instruction is at file offset `0x4C204` (`LEA R11, [RIP+disp32]`). The original target points to byte `0xA6842`, i.e. two bytes into the embedded Base85 string at `0xA6840`. The native decoder's five-character groups are centered on this pointer.
+- The glyph-range pointer instruction is at file offset `0x4C1C8` (`LEA R14, [RIP+disp32])); the original target is file offset `0xA9778`.
+- The compressed font byte length is hard-coded at two verified call-site immediates, file offsets `0x4C1D8` and `0x4C2D6`. The patcher updates both to match the new STB-compressed font data.
+- The patcher appends a read-only `.l10n` PE section containing the locally subsetted TrueType font, ImGui Base85 data, UTF-16 glyph-range pairs, and translated UTF-8 strings.
+- String redirection is intentionally limited to candidate xrefs that pass instruction-byte, original-target-RVA, target-file-offset, and original-ASCII-string validation. Only `LEA` references are rewritten; `MOV` references are left untouched because they can be used for identifier comparisons or internal data reads.
+
+### Automated build results
+
+- Linux integration test completed successfully against the exact original ZIP: generated a patched ZIP and report, then removed the test output from the CI runner.
+- Test report: 126 translated strings, 165 rewritten code references, 413 glyphs in the font subset, 144,336 bytes of STB-compressed font data.
+- Windows x64 one-file EXE build and ZIP packaging completed successfully. The EXE package includes the translation dictionary and xref map; no font file is bundled.
+- No live WoW client launch or in-game menu rendering test has been performed. The resulting patch must be backed up and tested by the user in the target client. If the menu fails to render or the DLL does not load, restore the original DLL.
+
+Current downloadable Windows tool package is generated in the conversation attachment; the GitHub Actions artifact expires after 30 days.
