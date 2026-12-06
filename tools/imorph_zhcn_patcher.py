@@ -670,7 +670,7 @@ def build_patch(input_zip):
             no_xref.append(original)
             continue
         new_rva = section_va + offset
-        expected_text = translations[original].encode("utf-8") + b"\\x00"
+        expected_text = translations[original].encode("utf-8") + b"\x00"
         for ref in refs:
             ins = ref["instruction_file_offset"]
             ins_rva = file_offset_to_rva(xref_peinfo, ins)
