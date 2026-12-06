@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install disassembly dependency
+        run: python -m pip install capstone
       - name: Analyze original and China DLLs
         run: python tools/analyze_imorph_china.py
       - name: Upload analysis report
