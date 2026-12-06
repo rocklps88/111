@@ -67,6 +67,7 @@ jobs:
           pyinstaller --noconfirm --clean --onefile --console
           --name iMorph-zh-CN-Patcher
           --add-data "iMorph-1.5.353-ui-strings-zh-CN.json;."
+          --add-data "iMorph-1.5.353-ui-string-xrefs.json;."
           tools/imorph_zhcn_patcher.py
 
       - name: Package executable and instructions
