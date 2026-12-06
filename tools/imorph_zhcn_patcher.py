@@ -642,6 +642,11 @@ def build_patch(input_zip):
             if ins in seen:
                 continue
             seen.add(ins)
+            # Only redirect address-producing LEA references. MOV references may
+            # read the first bytes of an identifier for comparisons/hash logic.
+            if ref.get("opcode") != "LEA":
+                rejected_refs += 1
+                continue
             if valid_string_xref(dll, xref_peinfo, entry, ref):
                 refs.append(ref)
             else:
@@ -666,8 +671,14 @@ def build_patch(input_zip):
     glyph_disp = struct.unpack_from("<i", dll, GLYPH_LEA_FILE + 3)[0]
     font_rva = file_offset_to_rva(post, FONT_LEA_FILE) + 7 + font_disp
     glyph_rva = file_offset_to_rva(post, GLYPH_LEA_FILE) + 7 + glyph_disp
-    if font_rva != section_va + font_offset + 1 or glyph_rva != section_va + glyph_offset:
-        raise RuntimeError("新增字体/字形范围指针回读不匹配。")
+    expected_font_rva = section_va + font_offset + 2
+    expected_glyph_rva = section_va + glyph_offset
+    if font_rva != expected_font_rva or glyph_rva != expected_glyph_rva:
+        raise RuntimeError(
+            "新增字体/字形范围指针回读不匹配：font=%s expected=%s; glyph=%s expected=%s; section=%s; font_disp=%s; glyph_disp=%s" %
+            (hex(font_rva), hex(expected_font_rva), hex(glyph_rva), hex(expected_glyph_rva),
+             hex(section_va), hex(font_disp), hex(glyph_disp))
+        )
     if struct.unpack_from("<I", dll, FONT_SIZE_ECX_FILE + 1)[0] != len(compressed):
         raise RuntimeError("字体长度 patch 回读不匹配。")
     if struct.unpack_from("<I", dll, FONT_SIZE_R8D_FILE + 2)[0] != len(compressed):
