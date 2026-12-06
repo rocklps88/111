@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "tools/imorph_zhcn_patcher.py"
+      - "tools/**"
       - "iMorph-1.5.353-ui-strings-zh-CN.json"
       - ".github/workflows/build-imorph-zhcn-patcher.yml"
   workflow_dispatch:
