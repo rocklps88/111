@@ -565,8 +565,8 @@ def build_patch(input_zip):
     if decode_imgui_base85(base85) != compressed:
         raise RuntimeError("ImGui Base85 编码回读验证失败。")
 
-    # The native decoder reads five characters from [R11-1] through [R11+3].
-    # Therefore the code pointer must target the byte immediately after the first Base85 char.
+    # The native decoder centers R11 two bytes into each five-character group.
+    # It consumes the group beginning at [R11-2], so the code pointer is base85_start + 2.
     data = bytearray()
     data.extend(base85)
     data.append(0)
@@ -601,7 +601,7 @@ def build_patch(input_zip):
     # Add a new read-only PE section and patch the default ImGui font loader.
     section_va, section_raw, section_size = append_section(dll, bytes(data))
     peinfo = read_pe(dll)
-    patch_rip_rel32(dll, peinfo, FONT_LEA_FILE, FONT_LEA_BYTES, section_va + font_offset + 1)
+    patch_rip_rel32(dll, peinfo, FONT_LEA_FILE, FONT_LEA_BYTES, section_va + font_offset + 2)
     patch_rip_rel32(dll, peinfo, GLYPH_LEA_FILE, GLYPH_LEA_BYTES, section_va + glyph_offset)
     if bytes(dll[FONT_SIZE_ECX_FILE:FONT_SIZE_ECX_FILE + 5]) != FONT_SIZE_ECX_BYTES:
         raise RuntimeError("字体压缩长度第一个固定指令校验失败。")
