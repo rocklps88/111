@@ -644,6 +644,7 @@ def build_patch(input_zip):
     patched_strings = 0
     rejected_refs = 0
     no_xref = []
+    patched_string_checks = []
     for entry in xrefs.get("entries", []):
         original = entry.get("string")
         if original not in string_offsets:
@@ -669,6 +670,7 @@ def build_patch(input_zip):
             no_xref.append(original)
             continue
         new_rva = section_va + offset
+        expected_text = translations[original].encode("utf-8") + b"\\x00"
         for ref in refs:
             ins = ref["instruction_file_offset"]
             ins_rva = file_offset_to_rva(xref_peinfo, ins)
@@ -676,11 +678,28 @@ def build_patch(input_zip):
             if not -(2 ** 31) <= disp < 2 ** 31:
                 raise RuntimeError("字符串偏移超出 x64 RIP-relative 范围。")
             struct.pack_into("<i", dll, ins + 3, disp)
+            patched_string_checks.append((ins, new_rva, expected_text, original))
             patched_refs += 1
         patched_strings += 1
 
-    # Independent verification of all fixed font pointers and patched translation references.
+    # Independently verify every translated LEA now resolves to its new UTF-8 string.
     post = read_pe(dll)
+    l10n_section = next((s for s in post["sections"] if s["name"] == ".l10n"), None)
+    if l10n_section is None or l10n_section["virtual_address"] != section_va:
+        raise RuntimeError("新增 .l10n 节没有通过回读验证。")
+    if len(patched_string_checks) != patched_refs:
+        raise RuntimeError("字符串引用验证记录数量不匹配。")
+    for ins, expected_rva, expected_text, original in patched_string_checks:
+        ins_rva = file_offset_to_rva(post, ins)
+        actual_disp = struct.unpack_from("<i", dll, ins + 3)[0]
+        actual_rva = ins_rva + 7 + actual_disp
+        if actual_rva != expected_rva:
+            raise RuntimeError("字符串指针回读地址不匹配：" + original)
+        target_file = rva_to_file_offset(post, actual_rva)
+        if target_file is None or bytes(dll[target_file:target_file + len(expected_text)]) != expected_text:
+            raise RuntimeError("中文字符串回读内容不匹配：" + original)
+
+    # Independent verification of all fixed font pointers and patched translation references.
     font_disp = struct.unpack_from("<i", dll, FONT_LEA_FILE + 3)[0]
     glyph_disp = struct.unpack_from("<i", dll, GLYPH_LEA_FILE + 3)[0]
     font_rva = file_offset_to_rva(post, FONT_LEA_FILE) + 7 + font_disp
