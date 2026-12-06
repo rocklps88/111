@@ -635,8 +635,10 @@ def build_patch(input_zip):
         raise RuntimeError("字体压缩长度第一个固定指令校验失败。")
     if bytes(dll[FONT_SIZE_R8D_FILE:FONT_SIZE_R8D_FILE + 6]) != FONT_SIZE_R8D_BYTES:
         raise RuntimeError("字体压缩长度第二个固定指令校验失败。")
-    struct.pack_into("<I", dll, FONT_SIZE_ECX_FILE + 1, len(compressed))
-    struct.pack_into("<I", dll, FONT_SIZE_R8D_FILE + 2, len(compressed))
+    # These native immediates bound the Base85 character stream, not the decoded
+    # STB byte count. The original value 0x2570 matches the original Base85 text length.
+    struct.pack_into("<I", dll, FONT_SIZE_ECX_FILE + 1, len(base85))
+    struct.pack_into("<I", dll, FONT_SIZE_R8D_FILE + 2, len(base85))
 
     # Patch only string xrefs whose instruction bytes, target RVA and original text all validate.
     xref_peinfo = read_pe(dll)
@@ -712,10 +714,10 @@ def build_patch(input_zip):
             (hex(font_rva), hex(expected_font_rva), hex(glyph_rva), hex(expected_glyph_rva),
              hex(section_va), hex(font_disp), hex(glyph_disp))
         )
-    if struct.unpack_from("<I", dll, FONT_SIZE_ECX_FILE + 1)[0] != len(compressed):
-        raise RuntimeError("字体长度 patch 回读不匹配。")
-    if struct.unpack_from("<I", dll, FONT_SIZE_R8D_FILE + 2)[0] != len(compressed):
-        raise RuntimeError("字体长度 patch 回读不匹配。")
+    if struct.unpack_from("<I", dll, FONT_SIZE_ECX_FILE + 1)[0] != len(base85):
+        raise RuntimeError("字体 Base85 字符长度 patch 回读不匹配。")
+    if struct.unpack_from("<I", dll, FONT_SIZE_R8D_FILE + 2)[0] != len(base85):
+        raise RuntimeError("字体 Base85 字符长度 patch 回读不匹配。")
 
     output_zip = input_zip.with_name(input_zip.stem + "-zh-CN-patched.zip")
     with zipfile.ZipFile(input_zip, "r") as source, zipfile.ZipFile(output_zip, "w") as target:
@@ -732,6 +734,8 @@ def build_patch(input_zip):
         "font_subset_bytes": len(ttf_bytes),
         "font_compressed_bytes": len(compressed),
         "base85_characters": len(base85),
+        "font_loader_length_unit": "base85_characters",
+        "font_loader_length_value": len(base85),
         "font_codepoints": len(codepoints),
         "translated_strings": patched_strings,
         "patched_code_references": patched_refs,
