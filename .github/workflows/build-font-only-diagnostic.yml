@@ -1,0 +1,65 @@
+name: Build iMorph font-only diagnostic patcher
+
+on:
+  push:
+    branches:
+      - font-only-diagnostic
+    paths:
+      - "tools/imorph_china_zhcn_patcher.py"
+      - "tools/imorph_font_only_diagnostic.py"
+      - "tools/generate_china_xrefs.py"
+      - "iMorph-1.5.340-China-ui-strings-zh-CN.json"
+      - ".github/workflows/build-font-only-diagnostic.yml"
+
+jobs:
+  build-windows-diagnostic:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pip fonttools capstone pyinstaller
+      - name: Generate China-specific xrefs
+        run: python tools/generate_china_xrefs.py
+      - name: Check Python syntax
+        run: python -m py_compile tools/imorph_china_zhcn_patcher.py tools/imorph_font_only_diagnostic.py
+      - name: Build font-only diagnostic executable
+        run: >
+          pyinstaller --noconfirm --clean --onefile --console
+          --name iMorph-Font-Only-Diagnostic
+          --add-data "iMorph-1.5.340-China-ui-string-xrefs.json;."
+          --add-data "iMorph-1.5.340-China-ui-strings-zh-CN.json;."
+          tools/imorph_font_only_diagnostic.py
+      - name: Package diagnostic tool
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist\package | Out-Null
+          Copy-Item dist\iMorph-Font-Only-Diagnostic.exe dist\package\
+          @"
+          iMorph 1.5.340 China - Font-only diagnostic build
+
+          This build changes only the embedded font loader and glyph ranges.
+          It does NOT redirect or translate any original UI string references.
+          It is intended only to isolate whether the previous .menu failure
+          was caused by translated string-reference redirection.
+
+          Run this tool beside the original client ZIP, or select that ZIP
+          when prompted. Choose a local Simplified Chinese TrueType font.
+          The generated ZIP name contains:
+          -font-only-diagnostic-zh-CN-patched.zip
+
+          Back up the original iMorph.dll before testing. This is a diagnostic
+          build, not a final translation release.
+          "@ | Set-Content -Encoding UTF8 dist\package\README.txt
+          Compress-Archive -Path dist\package\* -DestinationPath dist\iMorph-Font-Only-Diagnostic-Windows.zip -Force
+      - name: Upload diagnostic package
+        uses: actions/upload-artifact@v4
+        with:
+          name: iMorph-Font-Only-Diagnostic-Windows
+          path: dist/iMorph-Font-Only-Diagnostic-Windows.zip
+          if-no-files-found: error
+          retention-days: 30
