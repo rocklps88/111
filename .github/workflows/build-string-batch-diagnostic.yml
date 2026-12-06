@@ -1,0 +1,76 @@
+name: Build iMorph string-batch diagnostic patchers
+
+on:
+  push:
+    branches:
+      - string-batch-diagnostic
+    paths:
+      - "tools/imorph_china_zhcn_patcher.py"
+      - "tools/imorph_string_batch_a.py"
+      - "tools/imorph_string_batch_b.py"
+      - "tools/generate_china_xrefs.py"
+      - "iMorph-1.5.340-China-ui-strings-zh-CN.json"
+      - ".github/workflows/build-string-batch-diagnostic.yml"
+
+jobs:
+  build-windows-batches:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pip fonttools capstone pyinstaller
+      - name: Generate China-specific xrefs
+        run: python tools/generate_china_xrefs.py
+      - name: Check Python syntax
+        run: python -m py_compile tools/imorph_china_zhcn_patcher.py tools/imorph_string_batch_a.py tools/imorph_string_batch_b.py
+      - name: Build batch A executable
+        run: >
+          pyinstaller --noconfirm --clean --onefile --console
+          --name iMorph-String-Batch-A
+          --add-data "iMorph-1.5.340-China-ui-string-xrefs.json;."
+          --add-data "iMorph-1.5.340-China-ui-strings-zh-CN.json;."
+          tools/imorph_string_batch_a.py
+      - name: Build batch B executable
+        run: >
+          pyinstaller --noconfirm --clean --onefile --console
+          --name iMorph-String-Batch-B
+          --add-data "iMorph-1.5.340-China-ui-string-xrefs.json;."
+          --add-data "iMorph-1.5.340-China-ui-strings-zh-CN.json;."
+          tools/imorph_string_batch_b.py
+      - name: Package diagnostic tools
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist\package | Out-Null
+          Copy-Item dist\iMorph-String-Batch-A.exe dist\package\
+          Copy-Item dist\iMorph-String-Batch-B.exe dist\package\
+          @"
+          iMorph 1.5.340 China - String-reference batch diagnostic
+
+          This package contains two separate diagnostic patchers.
+          Batch A translates the first half of the translation glossary.
+          Batch B translates the second half.
+          Both keep the font patch active and redirect only references
+          belonging to their own half of the glossary.
+
+          Test each output ZIP separately. Restore the original iMorph.dll
+          before installing the other batch. Do not combine the DLLs.
+
+          If only one batch causes the .menu command to stop working, the
+          problematic reference is in that batch. If both work, the failure
+          may require an interaction between references or occur only when
+          all references are redirected. If both fail, each half may contain
+          one or more problematic references.
+
+          Back up the original iMorph.dll before each test.
+          "@ | Set-Content -Encoding UTF8 dist\package\README.txt
+          Compress-Archive -Path dist\package\* -DestinationPath dist\iMorph-String-Batch-Diagnostic-Windows.zip -Force
+      - name: Upload diagnostic package
+        uses: actions/upload-artifact@v4
+        with:
+          name: iMorph-String-Batch-Diagnostic-Windows
+          path: dist/iMorph-String-Batch-Diagnostic-Windows.zip
+          if-no-files-found: error
+          retention-days: 30
