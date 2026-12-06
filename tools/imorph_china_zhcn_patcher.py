@@ -546,6 +546,15 @@ def build_patch(input_zip):
     translations_doc = json.loads(translation_path.read_text(encoding="utf-8"))
     translations = translations_doc["translations"]
     font_only = os.environ.get("IMORPH_FONT_ONLY") == "1"
+    translation_batch = os.environ.get("IMORPH_TRANSLATION_BATCH", "").upper()
+    translation_items = list(translations.items())
+    midpoint = (len(translation_items) + 1) // 2
+    if translation_batch == "A":
+        allowed_translation_keys = {key for key, _ in translation_items[:midpoint]}
+    elif translation_batch == "B":
+        allowed_translation_keys = {key for key, _ in translation_items[midpoint:]}
+    else:
+        allowed_translation_keys = set(translations)
 
     with zipfile.ZipFile(input_zip, "r") as archive:
         names = archive.namelist()
@@ -614,6 +623,8 @@ def build_patch(input_zip):
     string_offsets = {}
     string_cursor = string_start
     for original, translated in ({} if font_only else translations).items():
+        if original not in allowed_translation_keys:
+            continue
         if original == translated or original in PROTECTED_INTERNAL_STRINGS:
             continue
         value = translated.encode("utf-8")
@@ -749,7 +760,9 @@ def build_patch(input_zip):
         "font_data_rva": hex(section_va + font_offset),
         "glyph_ranges_rva": hex(section_va + glyph_offset),
         "section": ".l10n",
-        "diagnostic_mode": "font_only_no_string_references" if font_only else "full_translation",
+        "diagnostic_mode": ("font_only_no_string_references" if font_only else ("translation_batch_" + translation_batch if translation_batch in ("A", "B") else "full_translation")),
+        "translation_batch": translation_batch or "all",
+        "translation_batch_keys": len(allowed_translation_keys),
         "runtime_tested_in_game": False
     }
     report_path = output_zip.with_suffix(".report.json")
@@ -759,6 +772,8 @@ def build_patch(input_zip):
 
 def main():
     print("iMorph Forever 1.5.340 China 简体中文补丁工具")
+    if os.environ.get("IMORPH_TRANSLATION_BATCH") in ("A", "B"):
+        print("诊断模式：仅翻译词条表中的一半词条，用于定位字符串引用问题。")
     print("目标客户端：WoW Forever 1.60.1.71309")
     print("字体从本机 Windows 字体目录读取，不会上传或另行分发字体文件。")
     print()
