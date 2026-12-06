@@ -4,7 +4,7 @@ from pathlib import Path
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 ZIP_URL = "https://raw.githubusercontent.com/rocklps88/111/main/iMorph-1.5.340(menu)%5BChina%201.60.1.71309%5D.zip"
-TRANSLATIONS = "iMorph-1.5.353-ui-strings-zh-CN.json"
+TRANSLATIONS = "iMorph-1.5.340-China-ui-strings-zh-CN.json"
 
 def pe_sections(buf):
     pe=int.from_bytes(buf[0x3c:0x40],"little")
