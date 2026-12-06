@@ -1,0 +1,52 @@
+name: Build iMorph Simplified Chinese patcher
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/imorph_zhcn_patcher.py"
+      - "iMorph-1.5.353-ui-strings-zh-CN.json"
+      - ".github/workflows/build-imorph-zhcn-patcher.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows-patcher:
+    runs-on: windows-latest
+    steps:
+      - name: Check out patcher source and translation data
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pip fonttools pyinstaller
+
+      - name: Build a self-contained Windows executable
+        shell: pwsh
+        run: >
+          pyinstaller --noconfirm --clean --onefile --console
+          --name iMorph-zh-CN-Patcher
+          --add-data "iMorph-1.5.353-ui-strings-zh-CN.json;."
+          tools/imorph_zhcn_patcher.py
+
+      - name: Package executable and instructions
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist\package | Out-Null
+          Copy-Item dist\iMorph-zh-CN-Patcher.exe dist\package\
+          Copy-Item tools\PATCHER-README.txt dist\package\README.txt
+          Compress-Archive -Path dist\package\* -DestinationPath dist\iMorph-zh-CN-Patcher-Windows.zip -Force
+
+      - name: Upload patcher package
+        uses: actions/upload-artifact@v4
+        with:
+          name: iMorph-zh-CN-Patcher-Windows
+          path: dist/iMorph-zh-CN-Patcher-Windows.zip
+          if-no-files-found: error
+          retention-days: 30
