@@ -1,0 +1,27 @@
+name: Analyze iMorph China DLL compatibility
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/analyze_imorph_china.py"
+      - ".github/workflows/analyze-imorph-china.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyze original and China DLLs
+        run: python tools/analyze_imorph_china.py
+      - name: Upload analysis report
+        uses: actions/upload-artifact@v4
+        with:
+          name: imorph-china-analysis
+          path: imorph-china-analysis.json
+          if-no-files-found: error
+          retention-days: 30
