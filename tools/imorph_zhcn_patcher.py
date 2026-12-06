@@ -22,6 +22,20 @@ DLL_NAME = "iMorph.dll"
 XREF_NAME = "iMorph-1.5.353-ui-string-xrefs.json"
 TRANSLATION_NAME = "iMorph-1.5.353-ui-strings-zh-CN.json"
 
+# Preserve technical identifiers that may also be used as JSON keys, model
+# properties, equipment-slot tokens, or spell-data field names. Translating
+# these globally could silently make existing presets or lookups incompatible.
+PROTECTED_INTERNAL_STRINGS = {
+    "modelId", "spellVisualKitId", "yaw", "pitch", "roll", "s_x", "s_y", "s_z",
+    "modeles", "newSpell", "Flags", "MainHand", "OffHand",
+    "MissileAttachment", "MissileDestinationAttachment",
+    "MissileCastPositionerID", "MissileImpactPositionerID",
+    "MissileTargetingKit", "HostileSpellVisualID", "CasterSpellVisualID",
+    "SpellVisualMissileSetID", "LowViolenceSpellVisualID",
+    "RaidSpellVisualMissileSetID",
+    "ReducedUnexpectedCameraMovementSpellVisualID",
+}
+
 # Fixed sites verified in iMorph 1.5.353, exact target build 1.60.1.71309.
 FONT_LEA_FILE = 0x4C204       # lea r11, [rip+disp32]
 GLYPH_LEA_FILE = 0x4C1C8      # lea r14, [rip+disp32]
@@ -462,7 +476,7 @@ def translate_strings(dll, translations, xrefs, section, section_va):
     mapping = {}
     # Build UTF-8 null-terminated labels inside the new read-only section.
     for original, translated in translations.items():
-        if original == translated:
+        if original == translated or original in PROTECTED_INTERNAL_STRINGS:
             continue
         encoded = translated.encode("utf-8")
         if b"\x00" in encoded:
@@ -704,6 +718,9 @@ def build_patch(input_zip):
         "patched_code_references": patched_refs,
         "rejected_candidate_references": rejected_refs,
         "strings_without_validated_references": no_xref,
+        "protected_internal_strings_skipped": sorted(
+            set(translations) & PROTECTED_INTERNAL_STRINGS
+        ),
         "font_data_rva": hex(section_va + font_offset),
         "glyph_ranges_rva": hex(section_va + glyph_offset),
         "section": ".l10n",
@@ -730,6 +747,7 @@ def main():
     print("补丁已生成：", output)
     print("词条数：", report["translated_strings"])
     print("已验证并改写的代码引用：", report["patched_code_references"])
+    print("保留为英文的内部字段：", len(report["protected_internal_strings_skipped"]))
     print("字体字形数：", report["font_codepoints"])
     print("字体压缩数据：", report["font_compressed_bytes"], "bytes")
     print("报告：", output.with_suffix(".report.json"))
