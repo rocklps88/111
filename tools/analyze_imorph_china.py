@@ -73,6 +73,36 @@ def main():
           "ProggyClean":occurrences(dll,b"ProggyClean"),
           "imgui_dx12":occurrences(dll,b"imgui_impl_dx12"),
           "imgui_win32":occurrences(dll,b"imgui_impl_win32")}
+    # Decode x64 instructions and recover RIP-relative references in each build.
+    try:
+        from capstone import Cs, CS_ARCH_X86, CS_MODE_64
+        from capstone.x86 import X86_OP_MEM
+        from capstone.x86_const import X86_REG_RIP
+        report["disassembly"] = {}
+        for key, dll in (("old", old), ("china", new)):
+            pe=pe_info(dll); textsec=next(s for s in pe["sections"] if s["name"]==".text")
+            rdata=next(s for s in pe["sections"] if s["name"]==".rdata")
+            start=textsec["raw_offset"]; end=start+textsec["raw_size"]
+            md=Cs(CS_ARCH_X86,CS_MODE_64); md.detail=True
+            refs=[]; all_rip_leas=[]
+            for ins in md.disasm(dll[start:end], textsec["rva"]):
+                target=None
+                for op in ins.operands:
+                    if op.type==X86_OP_MEM and op.mem.base==X86_REG_RIP:
+                        target=ins.address+ins.size+op.mem.disp
+                        break
+                if target is None: continue
+                target_off=rdata["raw_offset"]+(target-rdata["rva"])
+                if rdata["rva"] <= target < rdata["rva"]+rdata["raw_size"]:
+                    line={"file_offset":hex(start+ins.address-textsec["rva"]),"rva":hex(ins.address),"mnemonic":ins.mnemonic,"op_str":ins.op_str,"target_rva":hex(target),"target_file_offset":hex(target_off)}
+                    if ins.mnemonic=="lea" and target_off>=rdata["raw_offset"]+rdata["raw_size"]-0x8000:
+                        all_rip_leas.append(line)
+                    # Include UI labels, font marker, and likely nearby embedded font payload.
+                    if any(s in dll[target_off:target_off+96] for s in (b"Character",b"Barbershop",b"Appearances",b"ItemSet Version",b"NPC Mount",b"Active Auras",b"ProggyClean")) or (0xA5000 <= target_off <= 0xA8000):
+                        refs.append(line)
+            report["disassembly"][key]={"selected_rip_references":refs[:1000],"rip_lea_near_font_region":all_rip_leas[:1000]}
+    except Exception as e:
+        report["disassembly_error"]=repr(e)
     Path("imorph-china-analysis.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
