@@ -613,7 +613,7 @@ def build_patch(input_zip):
     string_offsets = {}
     string_cursor = string_start
     for original, translated in translations.items():
-        if original == translated:
+        if original == translated or original in PROTECTED_INTERNAL_STRINGS:
             continue
         value = translated.encode("utf-8")
         if b"\x00" in value:
