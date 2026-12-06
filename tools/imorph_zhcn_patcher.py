@@ -40,11 +40,25 @@ def app_dir():
 
 
 def resource_file(name):
-    base = Path(getattr(sys, "_MEIPASS", app_dir()))
-    p = base / name
-    if p.exists():
-        return p
-    return app_dir() / name
+    candidates = [
+        Path(getattr(sys, "_MEIPASS", app_dir())),
+        app_dir(),
+        app_dir().parent,
+        Path.cwd(),
+    ]
+    for base in candidates:
+        p = base / name
+        if p.is_file():
+            return p
+    return candidates[0] / name
+
+
+def pause(message="按 Enter 退出..."):
+    if sys.stdin.isatty():
+        try:
+            input(message)
+        except EOFError:
+            pass
 
 
 def choose_file(title, filetypes):
@@ -534,7 +548,7 @@ def build_patch(input_zip):
         raise RuntimeError("DLL 特征校验失败，不是已核验的 iMorph 1.5.353 目标文件。")
 
     # Build font data exclusively from a font installed on this PC.
-    font_path = getattr(build_patch, "font_path", None)
+    font_path = os.environ.get("IMORPH_ZH_FONT") or getattr(build_patch, "font_path", None)
     if not font_path:
         candidates = windows_font_candidates()
         font_path = candidates[0] if candidates else None
@@ -697,7 +711,7 @@ def main():
     source = locate_input_zip()
     if not source:
         print("没有选择原始 ZIP。")
-        input("按 Enter 退出...")
+        pause()
         return 2
     print("源文件：", source)
     output, report = build_patch(source)
@@ -711,7 +725,7 @@ def main():
     print()
     print("安装前请备份游戏目录中的原 iMorph.dll。将补丁 ZIP 内的文件覆盖到原 iMorph 安装目录。")
     print("目前完成了静态结构与数据回读验证，尚未在 WoW 游戏中做运行时验证。")
-    input("按 Enter 退出...")
+    pause()
     return 0
 
 
@@ -724,5 +738,5 @@ if __name__ == "__main__":
         print()
         print("补丁生成失败：", exc)
         traceback.print_exc()
-        input("按 Enter 退出...")
+        pause()
         raise SystemExit(1)
