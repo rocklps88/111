@@ -487,7 +487,7 @@ def translate_strings(dll, translations, xrefs, section, section_va):
 
     valid_by_original = {}
     skipped = 0
-    for entry in xrefs.get("entries", []):
+    for entry in ([] if font_only else xrefs.get("entries", [])):
         original = entry.get("string")
         if original not in mapping:
             continue
@@ -545,6 +545,7 @@ def build_patch(input_zip):
     xrefs = json.loads(xref_path.read_text(encoding="utf-8"))
     translations_doc = json.loads(translation_path.read_text(encoding="utf-8"))
     translations = translations_doc["translations"]
+    font_only = os.environ.get("IMORPH_FONT_ONLY") == "1"
 
     with zipfile.ZipFile(input_zip, "r") as archive:
         names = archive.namelist()
@@ -612,7 +613,7 @@ def build_patch(input_zip):
     strings_doc = translations_doc
     string_offsets = {}
     string_cursor = string_start
-    for original, translated in translations.items():
+    for original, translated in ({} if font_only else translations).items():
         if original == translated or original in PROTECTED_INTERNAL_STRINGS:
             continue
         value = translated.encode("utf-8")
@@ -719,7 +720,8 @@ def build_patch(input_zip):
     if struct.unpack_from("<I", dll, FONT_SIZE_R8D_FILE + 2)[0] != len(base85):
         raise RuntimeError("字体 Base85 字符长度 patch 回读不匹配。")
 
-    output_zip = input_zip.with_name(input_zip.stem + "-zh-CN-patched.zip")
+    suffix = "-font-only-diagnostic-zh-CN-patched.zip" if font_only else "-zh-CN-patched.zip"
+    output_zip = input_zip.with_name(input_zip.stem + suffix)
     with zipfile.ZipFile(input_zip, "r") as source, zipfile.ZipFile(output_zip, "w") as target:
         for info in source.infolist():
             payload = bytes(dll) if info.filename == DLL_NAME else source.read(info.filename)
@@ -747,6 +749,7 @@ def build_patch(input_zip):
         "font_data_rva": hex(section_va + font_offset),
         "glyph_ranges_rva": hex(section_va + glyph_offset),
         "section": ".l10n",
+        "diagnostic_mode": "font_only_no_string_references" if font_only else "full_translation",
         "runtime_tested_in_game": False
     }
     report_path = output_zip.with_suffix(".report.json")
