@@ -55,11 +55,13 @@ A Windows x64 patch-builder is now available at `tools/imorph_zhcn_patcher.py`; 
 - The compressed font byte length is hard-coded at two verified call-site immediates, file offsets `0x4C1D8` and `0x4C2D6`. The patcher updates both to match the new STB-compressed font data.
 - The patcher appends a read-only `.l10n` PE section containing the locally subsetted TrueType font, ImGui Base85 data, UTF-16 glyph-range pairs, and translated UTF-8 strings.
 - String redirection is intentionally limited to candidate xrefs that pass instruction-byte, original-target-RVA, target-file-offset, and original-ASCII-string validation. Only `LEA` references are rewritten; `MOV` references are left untouched because they can be used for identifier comparisons or internal data reads.
+- A further denylist preserves 20 possible internal identifiers/model-property names in English, including `modelId`, `spellVisualKitId`, `yaw`/`pitch`/`roll`, equipment token names, and spell-data field names. This avoids renaming keys that may be used by existing presets or internal lookups.
+- The latest static build independently reads back each patched `LEA` reference and checks that it resolves to the intended new RVA and exact UTF-8 string bytes, including the trailing NUL.
 
 ### Automated build results
 
 - Linux integration test completed successfully against the exact original ZIP: generated a patched ZIP and report, then removed the test output from the CI runner.
-- Test report: 126 translated strings, 165 rewritten code references, 413 glyphs in the font subset, 144,336 bytes of STB-compressed font data.
+- Test report: 106 translated strings, 139 rewritten LEA references, 20 possible internal identifiers preserved in English, 413 glyphs in the font subset, and 144,336 bytes of STB-compressed font data.
 - Windows x64 one-file EXE build and ZIP packaging completed successfully. The EXE package includes the translation dictionary and xref map; no font file is bundled.
 - No live WoW client launch or in-game menu rendering test has been performed. The resulting patch must be backed up and tested by the user in the target client. If the menu fails to render or the DLL does not load, restore the original DLL.
 
