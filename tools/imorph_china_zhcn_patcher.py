@@ -731,7 +731,12 @@ def build_patch(input_zip):
     if struct.unpack_from("<I", dll, FONT_SIZE_R8D_FILE + 2)[0] != len(base85):
         raise RuntimeError("字体 Base85 字符长度 patch 回读不匹配。")
 
-    suffix = "-font-only-diagnostic-zh-CN-patched.zip" if font_only else "-zh-CN-patched.zip"
+    if font_only:
+        suffix = "-font-only-diagnostic-zh-CN-patched.zip"
+    elif translation_batch in ("A", "B"):
+        suffix = "-batch-" + translation_batch + "-zh-CN-patched.zip"
+    else:
+        suffix = "-zh-CN-patched.zip"
     output_zip = input_zip.with_name(input_zip.stem + suffix)
     with zipfile.ZipFile(input_zip, "r") as source, zipfile.ZipFile(output_zip, "w") as target:
         for info in source.infolist():
