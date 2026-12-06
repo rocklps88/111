@@ -2,7 +2,7 @@ iMorph Forever 1.5.353 简体中文补丁工具
 目标版本：WoW Forever 1.60.1.71309
 
 使用步骤
-1. 将 iMorph-zh-CN-Patcher.exe 和原始 iMorph ZIP 放在同一个文件夹。
+1. 将 iMorph-zh-CN-Patcher.exe 和原始 iMorph ZIP 放在同一个文件夹。词条表和代码引用数据已包含在 EXE 中，不需要单独下载 JSON。
 2. 双击运行补丁工具。若它没有自动找到 ZIP，会弹出文件选择窗口。
 3. 工具会从本机 Windows 字体目录选择支持简体中文的 TrueType 字体（优先 Microsoft YaHei）。
 4. 生成 iMorph-1.5.353(menu)[1.60.1.71309]-zh-CN-patched.zip。
